@@ -116,9 +116,14 @@ Entry point is `config/printer.cfg`. Board files: `bigtreetech-manta-e3ez.cfg`,
 BTT probe config, kept for reference but not included. `mainsail.cfg` comes from the
 mainsail-config package and isn't in the repo.
 
-- CoreXY, 600 mm/s, 9600 mm/s² accel. Travel X 4–227, Y 4–225, Z max 255.
+- CoreXY, 600 mm/s, 8500 mm/s² accel. Travel X 4–227, Y 4–225, Z max 255.
 - Sensorless X/Y homing (TMC2209 virtual endstops). Z homes on the Eddy at X115 Y115.
-- Input shaper: MZV, X 64.2 Hz, Y 57.6 Hz (ADXL345 on the EBB42, Shake&Tune installed).
+- Input shaper: MZV, X 64.6 Hz, Y 55.6 Hz, in the `SAVE_CONFIG` block (ADXL345 on the EBB42,
+  Shake&Tune installed).
+- X/Y motors at 1.3 A run current.
+- Phase correction ([klipper-phase-correction](https://github.com/tetsu97/klipper-phase-correction))
+  on `stepper_x` and `stepper_y`, with CoolStep off (`semin: 0`) as it requires. The calibrated
+  profile is `config/phase_correction/profile.json`; Moonraker updates the plugin.
 - TMC tuning: [klipper_tmc_autotune](https://github.com/andrewmcgr/klipper_tmc_autotune) with the motor models above.
 - Eddy-NG: Y offset 21.42 mm, tap at a 140 °C nozzle, drive current 16, calibration v7
   (stored in the `SAVE_CONFIG` block of `printer.cfg`).
