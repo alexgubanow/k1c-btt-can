@@ -51,6 +51,8 @@ beside a non-rectangular part can take it. It tries the front, back, left and
 right edges with the full `purge_length` (100 mm), then shorter lines in 10 mm
 steps down to `purge_min_length` (50 mm), and reports when it shortens the line.
 Each candidate strip covers the squiggle, the 5 mm exit move and `purge_margin`.
+If nothing fits at `purge_margin` (10 mm), the whole search repeats at
+`purge_min_margin` (4 mm) and the console says so. Outlines exclude skirt and brim.
 A 60 mm line still holds the full 15 mm Squiggly purge. Only when no strip of at
 least `purge_min_length` is clear does it stop and ask for `PRIME=0`.
 
